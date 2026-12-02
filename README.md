@@ -43,7 +43,9 @@ Turns a Garmin BaseCamp library into GPX files in the same folders, in the brows
 
 ## Open source
 
-238 merged pull requests to 21 projects by other people, including [apache/iggy](https://github.com/apache/iggy), [assimp/assimp](https://github.com/assimp/assimp), [MobilityData/gtfs-validator](https://github.com/MobilityData/gtfs-validator) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
+I contribute to [Git Town](https://github.com/git-town/git-town) and have write access to the repository. I fix bugs, review community pull requests and triage issues. [My pull requests there](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
+
+271 merged pull requests to 197 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
 
 ## Awards
 
