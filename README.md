@@ -23,6 +23,9 @@ A viewer for EEG and sleep recordings that runs in the browser and never uploads
 
 ## Projects
 
+**[sentinel-lint](https://github.com/draarivpatel-ui/sentinel-lint)**
+Checks GitHub Actions workflows, MCP configs, AI agent instruction files and Dockerfiles for security problems, with results for GitHub code scanning. [On the GitHub Marketplace](https://github.com/marketplace/actions/sentinel-lint)
+
 **[Regatta](https://github.com/draarivpatel-ui/regatta)**
 Runs several AI coding agents at once on macOS, with safety rails for operations that change a repository.
 
@@ -42,7 +45,7 @@ Turns a Garmin BaseCamp library into GPX files in the same folders, in the brows
 
 I contribute to [Git Town](https://github.com/git-town/git-town) and have write access to the repository. I fix bugs, review community pull requests and triage issues. [My pull requests there](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
 
-163 merged pull requests to 133 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
+166 merged pull requests to 135 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
 
 I report security issues privately to maintainers. One published advisory is [GHSA-9r5f-rcwj-xjr9](https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9) for GoReleaser.
 
