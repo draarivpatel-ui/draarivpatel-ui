@@ -1,8 +1,5 @@
 # Aariv Patel
 
-[![Founding Contributor #12 @draarivpatel-ui](https://img.shields.io/static/v1?label=%E2%9A%A1%20FOUNDING%20CONTRIBUTOR&message=%2312%20of%20100%20%E2%80%A2%20%40draarivpatel-ui&color=06b6d4&labelColor=07080f&style=for-the-badge)](https://discord.gg/qMu5Xn8Kaq)
-[![FLISK HALL OF FAME](https://img.shields.io/badge/FLISK%20HALL%20OF%20FAME-%40draarivpatel_ui%20%E2%80%A2%20199%20merged%20PRs-06b6d4?style=for-the-badge&labelColor=07080f)](https://github.com/flisk-sh/flisk/issues/1799)
-
 I build apps for the Mac. Most of them are tools for people who work with AI coding agents.
 
 ## New
@@ -45,7 +42,9 @@ Turns a Garmin BaseCamp library into GPX files in the same folders, in the brows
 
 I contribute to [Git Town](https://github.com/git-town/git-town) and have write access to the repository. I fix bugs, review community pull requests and triage issues. [My pull requests there](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
 
-271 merged pull requests to 197 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
+163 merged pull requests to 133 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
+
+I report security issues privately to maintainers. One published advisory is [GHSA-9r5f-rcwj-xjr9](https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9) for GoReleaser.
 
 ## Awards
 
@@ -65,6 +64,5 @@ International CodeTheCure Hackathon 2026 for <a href="https://devpost.com/softwa
 </table>
 
 - **Honorable Mention, twice** at the Girls Who Code HHS Hackathon 2026, for [Flag Call](https://devpost.com/software/flag-call) and [SourceDesk](https://devpost.com/software/sourcedesk)
-- **Flisk Founding Contributor #12 of 100** and first in the Hall of Fame (4 kyu, 199 merged pull requests to [flisk-sh/flisk](https://github.com/flisk-sh/flisk))
 
 More hackathon projects are on [Devpost](https://devpost.com/draarivpatel-ui).
