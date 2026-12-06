@@ -1,6 +1,10 @@
 # Aariv Patel
 
-I build apps for the Mac. Most of them are tools for people who work with AI coding agents.
+I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I also build apps for the Mac, mostly tools for people who work with AI coding agents.
+
+## Maintaining Git Town
+
+I'm a core maintainer of [Git Town](https://github.com/git-town/git-town), the command line tool that makes Git branches easy to manage. I review community pull requests, triage issues, fix bugs and send security fixes privately to the lead maintainer. [My pull requests in Git Town](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
 
 ## New
 
@@ -43,9 +47,7 @@ Turns a Garmin BaseCamp library into GPX files in the same folders, in the brows
 
 ## Open source
 
-I contribute to [Git Town](https://github.com/git-town/git-town) and have write access to the repository. I fix bugs, review community pull requests and triage issues. [My pull requests there](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
-
-166 merged pull requests to 135 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
+Outside Git Town, 166 merged pull requests to 135 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [assimp/assimp](https://github.com/assimp/assimp), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [console-rs/indicatif](https://github.com/console-rs/indicatif) and [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli).
 
 I report security issues privately to maintainers. One published advisory is [GHSA-9r5f-rcwj-xjr9](https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9) for GoReleaser.
 
