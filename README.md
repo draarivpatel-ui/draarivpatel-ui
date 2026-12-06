@@ -4,7 +4,7 @@ I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I als
 
 ## Maintaining Git Town
 
-I'm a core maintainer of [Git Town](https://github.com/git-town/git-town), the command line tool that makes Git branches easy to manage. I review community pull requests, triage issues, fix bugs and send security fixes privately to the lead maintainer. [My pull requests in Git Town](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
+[Git Town](https://github.com/git-town/git-town) is the command line tool that makes Git branches easy to manage. As a core maintainer I review community pull requests, triage issues, fix bugs and send security fixes privately to the lead maintainer. [My pull requests in Git Town](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
 
 ## New
 
