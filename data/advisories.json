@@ -1,0 +1,9 @@
+[
+  "https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9",
+  "https://github.com/goreleaser/goreleaser/security/advisories/GHSA-79fr-fm79-p6hc",
+  "https://github.com/goreleaser/goreleaser/security/advisories/GHSA-5gw7-cgm7-rvfg",
+  "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-3r6c-vgv7-h9mr",
+  "https://github.com/pallets-eco/flask-security/security/advisories/GHSA-9cff-vx96-fwpv",
+  "https://github.com/haraka/Haraka/security/advisories/GHSA-h88r-r3rg-mvvr",
+  "https://github.com/nezhahq/nezha/security/advisories/GHSA-53gj-x4j5-53vc"
+]

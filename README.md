@@ -2,6 +2,20 @@
 
 I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I also build apps for the Mac, mostly tools for people who work with AI coding agents.
 
+## GitHub stats
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats/overview-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats/overview-light.svg">
+  <img src="assets/stats/overview-light.svg" alt="GitHub stats showing contributions over the past year, merged pull requests in other projects, published advisories, current streak and busiest day">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake.svg">
+  <img src="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake.svg" alt="A snake animation crossing my GitHub contribution graph">
+</picture>
+
 ## Maintaining Git Town
 
 [Git Town](https://github.com/git-town/git-town) is the command line tool that makes Git branches easy to manage. As a core maintainer I review community pull requests, triage issues, fix bugs and send security fixes privately to the lead maintainer. I also maintain small security libraries of my own, such as [sentinel-lint](https://github.com/draarivpatel-ui/sentinel-lint), [pyssrfcage](https://github.com/draarivpatel-ui/pyssrfcage) and [pysqlcage](https://github.com/draarivpatel-ui/pysqlcage), which now get pull requests from outside contributors. [My pull requests in Git Town](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
@@ -47,9 +61,9 @@ Turns a Garmin BaseCamp library into GPX files in the same folders, in the brows
 
 ## Open source
 
-Outside Git Town, 305 merged pull requests to 228 repositories owned by other people, including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [ratatui/ratatui](https://github.com/ratatui/ratatui), [valyala/fasthttp](https://github.com/valyala/fasthttp), [goreleaser/goreleaser](https://github.com/goreleaser/goreleaser), [assimp/assimp](https://github.com/assimp/assimp), [rs/zerolog](https://github.com/rs/zerolog), [reduxjs/redux-toolkit](https://github.com/reduxjs/redux-toolkit), [centrifugal/centrifugo](https://github.com/centrifugal/centrifugo), [lostisland/faraday](https://github.com/lostisland/faraday) and [apache/iggy](https://github.com/apache/iggy).
+Outside Git Town, I've had pull requests merged into projects including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [ratatui/ratatui](https://github.com/ratatui/ratatui), [valyala/fasthttp](https://github.com/valyala/fasthttp), [goreleaser/goreleaser](https://github.com/goreleaser/goreleaser), [assimp/assimp](https://github.com/assimp/assimp), [rs/zerolog](https://github.com/rs/zerolog), [reduxjs/redux-toolkit](https://github.com/reduxjs/redux-toolkit), [centrifugal/centrifugo](https://github.com/centrifugal/centrifugo), [lostisland/faraday](https://github.com/lostisland/faraday) and [apache/iggy](https://github.com/apache/iggy).
 
-I report security issues privately to maintainers. One published advisory is [GHSA-9r5f-rcwj-xjr9](https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9) for GoReleaser.
+I report security issues privately to maintainers. I'm credited in published advisories for [GoReleaser](https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9), [Centrifugo](https://github.com/centrifugal/centrifugo/security/advisories/GHSA-3r6c-vgv7-h9mr) and [Flask-Security](https://github.com/pallets-eco/flask-security/security/advisories/GHSA-9cff-vx96-fwpv). [See the full advisory list](data/advisories.json).
 
 ## Awards
 
