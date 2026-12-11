@@ -2,7 +2,9 @@
 
 import json
 import os
+import re
 import sys
+import tempfile
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
@@ -18,6 +20,8 @@ API = "https://api.github.com"
 ONE_DAY = timedelta(days=1)
 PAGE_SIZE = 100
 SEARCH_LIMIT = 1000
+MIN_CALENDAR_DAYS = 365
+ADVISORY_URL = re.compile(r"^https://github\.com/[^/\s]+/[^/\s]+/security/advisories/GHSA(-[23456789cfghjmpqrvwx]{4}){3}$")
 
 CALENDAR_QUERY = """
 query($login: String!) {
@@ -114,12 +118,17 @@ def contribution_metrics(token):
         raise StatsError("GitHub's daily contributions do not match its calendar total")
 
     today = parsedate_to_datetime(response_date).date()
+    first, last = min(days), max(days)
+    if (last - first).days + 1 != len(days) or len(days) < MIN_CALENDAR_DAYS:
+        raise StatsError("GitHub returned a contribution calendar with missing days")
+    if last < today - ONE_DAY or last > today + ONE_DAY:
+        raise StatsError("GitHub's contribution calendar does not reach today")
     current, longest, busiest = streak_metrics(days, today)
     return total, current, longest, busiest
 
 
 def pull_request_metrics(token):
-    search = f"author:{USER} type:pr is:merged -user:{USER}"
+    search = f"author:{USER} type:pr is:merged is:public -user:{USER}"
     seen = set()
     projects = set()
     total = None
@@ -154,7 +163,8 @@ def collect_stats(token):
     advisories = json.loads((ROOT / "data/advisories.json").read_text(encoding="utf-8"))
     if (
         not isinstance(advisories, list)
-        or not all(isinstance(url, str) for url in advisories)
+        or not advisories
+        or not all(isinstance(url, str) and ADVISORY_URL.match(url) for url in advisories)
         or len(set(advisories)) != len(advisories)
     ):
         raise StatsError("The advisory list must contain unique published advisory URLs")
@@ -208,7 +218,16 @@ def write_cards(stats):
     directory = ROOT / "assets/stats"
     directory.mkdir(parents=True, exist_ok=True)
     for theme, svg in cards.items():
-        (directory / f"overview-{theme}.svg").write_bytes(svg.encode("utf-8"))
+        target = directory / f"overview-{theme}.svg"
+        handle, temp_name = tempfile.mkstemp(dir=directory, prefix=f".overview-{theme}-", suffix=".tmp")
+        try:
+            with os.fdopen(handle, "wb") as temp_file:
+                temp_file.write(svg.encode("utf-8"))
+            os.replace(temp_name, target)
+        except BaseException:
+            if os.path.exists(temp_name):
+                os.unlink(temp_name)
+            raise
 
 
 def main():
