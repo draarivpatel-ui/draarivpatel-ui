@@ -21,7 +21,7 @@ ONE_DAY = timedelta(days=1)
 PAGE_SIZE = 100
 SEARCH_LIMIT = 1000
 MIN_CALENDAR_DAYS = 365
-ADVISORY_URL = re.compile(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/security/advisories/(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})")
+ADVISORY_URL = re.compile(r"https://github\.com/[A-Za-z0-9-]+/(?!\.\.?/)[A-Za-z0-9_.-]+/security/advisories/(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})")
 
 CALENDAR_QUERY = """
 query($login: String!) {

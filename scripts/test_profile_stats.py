@@ -83,6 +83,8 @@ class ProfileStatsTest(unittest.TestCase):
             [good, good.replace("goreleaser/goreleaser", "GoReleaser/goreleaser")],
             [good, good.upper().replace("HTTPS://GITHUB.COM", "https://github.com")],
             ["https://github.com/o/r?x=/security/advisories/GHSA-9r5f-rcwj-xjr9"],
+            ["https://github.com/o/./security/advisories/GHSA-9r5f-rcwj-xjr9"],
+            ["https://github.com/o/../security/advisories/GHSA-9r5f-rcwj-xjr9"],
             [good + "\n"],
         ]
         for advisories in bad_lists:
@@ -101,11 +103,19 @@ class ProfileStatsTest(unittest.TestCase):
             stats = Stats(1, 2, 3, 4, 5, 6, 7)
             real_fdopen = os.fdopen
             calls = []
-            def failing_fdopen(*args, **kwargs):
-                calls.append(1)
-                if len(calls) == 2:
+            class FailingWrite:
+                def __init__(self, handle):
+                    self.handle = handle
+                def __enter__(self):
+                    return self
+                def __exit__(self, *exc):
+                    self.handle.close()
+                def write(self, data):
                     raise OSError("disk full")
-                return real_fdopen(*args, **kwargs)
+            def failing_fdopen(*args, **kwargs):
+                handle = real_fdopen(*args, **kwargs)
+                calls.append(1)
+                return FailingWrite(handle) if len(calls) == 2 else handle
             with mock.patch.object(profile_stats, "ROOT", RealPath(root)):
                 with mock.patch.object(profile_stats.os, "fdopen", failing_fdopen), self.assertRaises(OSError):
                     profile_stats.write_cards(stats)
