@@ -21,7 +21,7 @@ ONE_DAY = timedelta(days=1)
 PAGE_SIZE = 100
 SEARCH_LIMIT = 1000
 MIN_CALENDAR_DAYS = 365
-ADVISORY_URL = re.compile(r"^https://github\.com/[^/\s]+/[^/\s]+/security/advisories/GHSA(-[23456789cfghjmpqrvwx]{4}){3}$")
+ADVISORY_URL = re.compile(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/security/advisories/(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})")
 
 CALENDAR_QUERY = """
 query($login: String!) {
@@ -118,13 +118,19 @@ def contribution_metrics(token):
         raise StatsError("GitHub's daily contributions do not match its calendar total")
 
     today = parsedate_to_datetime(response_date).date()
+    if any(count for day, count in days.items() if day > today):
+        raise StatsError("GitHub returned contributions dated after today")
+    # Only days up to today count for coverage, totals, streaks and the busiest day.
+    days = {day: count for day, count in days.items() if day <= today}
+    if not days:
+        raise StatsError("GitHub returned a contribution calendar with missing days")
     first, last = min(days), max(days)
     if (last - first).days + 1 != len(days) or len(days) < MIN_CALENDAR_DAYS:
         raise StatsError("GitHub returned a contribution calendar with missing days")
-    if last < today - ONE_DAY or last > today + ONE_DAY:
+    if last < today - ONE_DAY:
         raise StatsError("GitHub's contribution calendar does not reach today")
     current, longest, busiest = streak_metrics(days, today)
-    return total, current, longest, busiest
+    return sum(days.values()), current, longest, busiest
 
 
 def pull_request_metrics(token):
@@ -161,14 +167,19 @@ def collect_stats(token):
     contributions, current, longest, busiest = contribution_metrics(token)
     merged_prs, projects = pull_request_metrics(token)
     advisories = json.loads((ROOT / "data/advisories.json").read_text(encoding="utf-8"))
-    if (
-        not isinstance(advisories, list)
-        or not advisories
-        or not all(isinstance(url, str) and ADVISORY_URL.match(url) for url in advisories)
-        or len(set(advisories)) != len(advisories)
-    ):
+    return Stats(contributions, merged_prs, projects, count_advisories(advisories), current, longest, busiest)
+
+
+def count_advisories(advisories):
+    if not isinstance(advisories, list) or not advisories:
         raise StatsError("The advisory list must contain unique published advisory URLs")
-    return Stats(contributions, merged_prs, projects, len(advisories), current, longest, busiest)
+    ids = set()
+    for url in advisories:
+        match = ADVISORY_URL.fullmatch(url) if isinstance(url, str) else None
+        if match is None or match.group(1).casefold() in ids:
+            raise StatsError("The advisory list must contain unique published advisory URLs")
+        ids.add(match.group(1).casefold())
+    return len(ids)
 
 
 def build_svg(stats, theme, title="GitHub stats"):
@@ -217,17 +228,23 @@ def write_cards(stats):
     cards = {theme: build_svg(stats, theme) for theme in PALETTES}
     directory = ROOT / "assets/stats"
     directory.mkdir(parents=True, exist_ok=True)
-    for theme, svg in cards.items():
-        target = directory / f"overview-{theme}.svg"
-        handle, temp_name = tempfile.mkstemp(dir=directory, prefix=f".overview-{theme}-", suffix=".tmp")
-        try:
+    staged = []
+    try:
+        # Write and close every card before replacing any, so a failed write leaves both originals.
+        for theme, svg in cards.items():
+            target = directory / f"overview-{theme}.svg"
+            handle, temp_name = tempfile.mkstemp(dir=directory, prefix=f".overview-{theme}-", suffix=".tmp")
+            staged.append((temp_name, target))
             with os.fdopen(handle, "wb") as temp_file:
                 temp_file.write(svg.encode("utf-8"))
+            mode = target.stat().st_mode & 0o777 if target.exists() else 0o644
+            os.chmod(temp_name, mode)
+        for temp_name, target in staged:
             os.replace(temp_name, target)
-        except BaseException:
+    finally:
+        for temp_name, _ in staged:
             if os.path.exists(temp_name):
                 os.unlink(temp_name)
-            raise
 
 
 def main():

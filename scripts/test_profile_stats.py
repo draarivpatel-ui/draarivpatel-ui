@@ -5,7 +5,7 @@ from xml.etree import ElementTree
 from unittest import mock
 
 import profile_stats
-from profile_stats import ADVISORY_URL, Stats, StatsError, build_svg, streak_metrics
+from profile_stats import Stats, StatsError, build_svg, streak_metrics
 
 
 class ProfileStatsTest(unittest.TestCase):
@@ -49,11 +49,74 @@ class ProfileStatsTest(unittest.TestCase):
             with self.assertRaises(StatsError):
                 profile_stats.contribution_metrics("token")
 
-    def test_advisory_urls_must_be_real_advisory_links(self):
-        self.assertTrue(ADVISORY_URL.match("https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9"))
-        self.assertFalse(ADVISORY_URL.match("not-a-url"))
-        self.assertFalse(ADVISORY_URL.match("https://github.com/o/r/security/advisories/GHSA-0000-0000-0000"))
+    def calendar(self, counts, end):
+        start = end - timedelta(days=len(counts) - 1)
+        rows = [{"date": (start + timedelta(days=i)).isoformat(), "contributionCount": c} for i, c in enumerate(counts)]
+        return {"data": {"user": {"contributionsCollection": {"contributionCalendar": {
+            "totalContributions": sum(counts), "weeks": [{"contributionDays": rows}]}}}}}
 
+    def metrics(self, result):
+        with mock.patch.object(profile_stats, "github_json", return_value=(result, "Sat, 05 Dec 2026 12:00:00 GMT")):
+            return profile_stats.contribution_metrics("token")
+
+    def test_future_days_are_rejected_or_left_out(self):
+        today = date(2026, 12, 5)
+        with self.assertRaises(StatsError):
+            self.metrics(self.calendar([1] * 365 + [7], today + timedelta(days=1)))
+        with self.assertRaises(StatsError):
+            self.metrics(self.calendar([1] * 364 + [0], today + timedelta(days=1)))
+        self.assertEqual(self.metrics(self.calendar([1] * 365 + [0], today + timedelta(days=1)))[0], 365)
+
+    def collect(self, advisories):
+        with mock.patch.object(profile_stats, "contribution_metrics", return_value=(10, 1, 2, 3)), \
+                mock.patch.object(profile_stats, "pull_request_metrics", return_value=(4, 2)), \
+                mock.patch.object(profile_stats.Path, "read_text", return_value=profile_stats.json.dumps(advisories)):
+            return profile_stats.collect_stats("token")
+
+    def test_advisories_are_exact_links_counted_once_by_id(self):
+        good = "https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9"
+        self.assertEqual(self.collect([good]).advisories, 1)
+        bad_lists = [
+            [],
+            ["not-a-url"],
+            ["https://github.com/o/r/security/advisories/GHSA-0000-0000-0000"],
+            [good, good.replace("goreleaser/goreleaser", "GoReleaser/goreleaser")],
+            [good, good.upper().replace("HTTPS://GITHUB.COM", "https://github.com")],
+            ["https://github.com/o/r?x=/security/advisories/GHSA-9r5f-rcwj-xjr9"],
+            [good + "\n"],
+        ]
+        for advisories in bad_lists:
+            with self.subTest(advisories=advisories), self.assertRaises(StatsError):
+                self.collect(advisories)
+
+    def test_failed_second_write_keeps_both_cards_and_modes(self):
+        import os, tempfile
+        from pathlib import Path as RealPath
+        with tempfile.TemporaryDirectory() as root:
+            cards = RealPath(root) / "assets/stats"
+            cards.mkdir(parents=True)
+            for theme in profile_stats.PALETTES:
+                (cards / f"overview-{theme}.svg").write_text("old")
+                os.chmod(cards / f"overview-{theme}.svg", 0o644)
+            stats = Stats(1, 2, 3, 4, 5, 6, 7)
+            real_fdopen = os.fdopen
+            calls = []
+            def failing_fdopen(*args, **kwargs):
+                calls.append(1)
+                if len(calls) == 2:
+                    raise OSError("disk full")
+                return real_fdopen(*args, **kwargs)
+            with mock.patch.object(profile_stats, "ROOT", RealPath(root)):
+                with mock.patch.object(profile_stats.os, "fdopen", failing_fdopen), self.assertRaises(OSError):
+                    profile_stats.write_cards(stats)
+                for theme in profile_stats.PALETTES:
+                    self.assertEqual((cards / f"overview-{theme}.svg").read_text(), "old")
+                self.assertEqual(sorted(p.name for p in cards.iterdir()), ["overview-dark.svg", "overview-light.svg"])
+                profile_stats.write_cards(stats)
+                for theme in profile_stats.PALETTES:
+                    target = cards / f"overview-{theme}.svg"
+                    self.assertIn("<svg", target.read_text())
+                    self.assertEqual(target.stat().st_mode & 0o777, 0o644)
 
 if __name__ == "__main__":
     unittest.main()
