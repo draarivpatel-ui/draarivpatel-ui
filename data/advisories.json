@@ -5,5 +5,6 @@
   "https://github.com/centrifugal/centrifugo/security/advisories/GHSA-3r6c-vgv7-h9mr",
   "https://github.com/pallets-eco/flask-security/security/advisories/GHSA-9cff-vx96-fwpv",
   "https://github.com/haraka/Haraka/security/advisories/GHSA-h88r-r3rg-mvvr",
-  "https://github.com/nezhahq/nezha/security/advisories/GHSA-53gj-x4j5-53vc"
+  "https://github.com/nezhahq/nezha/security/advisories/GHSA-53gj-x4j5-53vc",
+  "https://github.com/dop251/goja/security/advisories/GHSA-99v7-w4pm-qq65"
 ]
