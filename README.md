@@ -1,6 +1,15 @@
 # Aariv Patel
 
-I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I also build apps for the Mac, mostly tools for people who work with AI coding agents.
+I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I also build Mac apps for developers who work with AI coding agents.
+
+## Maintaining Git Town
+
+I review community pull requests, triage issues and work on the commands people use to manage branches.
+
+- I added [`git town propose --draft`](https://github.com/git-town/git-town/pull/6360) so you can open a draft pull request from the terminal.
+- I fixed a [sync bug](https://github.com/git-town/git-town/pull/6342) that could silently discard changes from `main`. Git Town now stops and shows the conflict instead.
+
+[My merged pull requests](https://github.com/git-town/git-town/pulls?q=is%3Apr+is%3Amerged+author%3Adraarivpatel-ui) · [Contributor credits in v24.3.0](https://github.com/git-town/git-town/releases/tag/v24.3.0)
 
 ## GitHub stats
 
@@ -10,17 +19,7 @@ I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I als
   <img src="assets/stats/overview-light.svg" alt="GitHub stats showing contributions over the past year, merged pull requests in other projects, published advisories, current streak and busiest day">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake.svg">
-  <img src="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake.svg" alt="A snake animation crossing my GitHub contribution graph">
-</picture>
-
-## Maintaining Git Town
-
-[Git Town](https://github.com/git-town/git-town) is the command line tool that makes Git branches easy to manage. As a core maintainer I review community pull requests, triage issues, fix bugs and send security fixes privately to the lead maintainer. I also maintain small security libraries of my own, such as [sentinel-lint](https://github.com/draarivpatel-ui/sentinel-lint), [pyssrfcage](https://github.com/draarivpatel-ui/pyssrfcage) and [pysqlcage](https://github.com/draarivpatel-ui/pysqlcage), which now get pull requests from outside contributors. [My pull requests in Git Town](https://github.com/git-town/git-town/pulls?q=is%3Apr+author%3Adraarivpatel-ui)
-
-## New
+## Featured projects
 
 <table>
 <tr>
@@ -39,7 +38,10 @@ A viewer for EEG and sleep recordings that runs in the browser and never uploads
 </tr>
 </table>
 
-## Projects
+## More tools
+
+**[PiiScrub](https://github.com/draarivpatel-ui/piiscrub)**
+Replaces sensitive details in a prompt with consistent placeholders, then restores them in the response. Both steps run locally in your browser.
 
 **[sentinel-lint](https://github.com/draarivpatel-ui/sentinel-lint)**
 Checks GitHub Actions workflows, MCP configs, AI agent instruction files and Dockerfiles for security problems, with results for GitHub code scanning. [On the GitHub Marketplace](https://github.com/marketplace/actions/sentinel-lint)
@@ -59,11 +61,22 @@ Screens videos, GIFs and web pages for flashing that can trigger seizures. A scr
 **[Foldertrail](https://github.com/draarivpatel-ui/foldertrail)**
 Turns a Garmin BaseCamp library into GPX files in the same folders, in the browser. The source is published for reference.
 
-## Open source
+## Open source contributions
+
+I [proposed a fix](https://github.com/MikeMcl/decimal.js/pull/278#issuecomment-7816613934) for an undefined variable that stopped a decimal.js test from running. The maintainer [applied the fix separately](https://github.com/MikeMcl/decimal.js/commit/8cff64998e1f46101fbb5166f5bef9669c9ced87) so the slow test could stay outside the main suite.
+
+<details>
+<summary>Other projects that have merged my work</summary>
 
 Outside Git Town, I've had pull requests merged into projects including [sharkdp/bat](https://github.com/sharkdp/bat), [pypa/pipenv](https://github.com/pypa/pipenv), [ratatui/ratatui](https://github.com/ratatui/ratatui), [valyala/fasthttp](https://github.com/valyala/fasthttp), [goreleaser/goreleaser](https://github.com/goreleaser/goreleaser), [assimp/assimp](https://github.com/assimp/assimp), [rs/zerolog](https://github.com/rs/zerolog), [reduxjs/redux-toolkit](https://github.com/reduxjs/redux-toolkit), [centrifugal/centrifugo](https://github.com/centrifugal/centrifugo), [lostisland/faraday](https://github.com/lostisland/faraday), [apache/iggy](https://github.com/apache/iggy), [fabricjs/fabric.js](https://github.com/fabricjs/fabric.js), [vueuse/vueuse](https://github.com/vueuse/vueuse), [urfave/cli](https://github.com/urfave/cli), [go-task/task](https://github.com/go-task/task) and [TanStack/virtual](https://github.com/TanStack/virtual).
 
-I report security issues privately to maintainers. I'm credited in published advisories for [GoReleaser](https://github.com/goreleaser/goreleaser/security/advisories/GHSA-9r5f-rcwj-xjr9), [Centrifugo](https://github.com/centrifugal/centrifugo/security/advisories/GHSA-3r6c-vgv7-h9mr), [Flask-Security](https://github.com/pallets-eco/flask-security/security/advisories/GHSA-9cff-vx96-fwpv) and [goja](https://github.com/dop251/goja/security/advisories/GHSA-99v7-w4pm-qq65). [See the full advisory list](data/advisories.json).
+</details>
+
+## Security research
+
+I report issues privately and link to advisories only after maintainers publish them. My public reporter credits include [Vue I18n](https://github.com/intlify/vue-i18n/security/advisories/GHSA-8372-hg7c-8476), [goja](https://github.com/dop251/goja/security/advisories/GHSA-99v7-w4pm-qq65), [tinyhttp](https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-2hj5-wq4x-72gm) and [TeamPass](https://github.com/nilsteampassnet/TeamPass/security/advisories/GHSA-q8c5-7v66-2cwp).
+
+[All published advisories](data/advisories.json) · [pyssrfcage](https://github.com/draarivpatel-ui/pyssrfcage) · [pysqlcage](https://github.com/draarivpatel-ui/pysqlcage)
 
 ## Awards
 
@@ -85,3 +98,9 @@ International CodeTheCure Hackathon 2026 for <a href="https://devpost.com/softwa
 - **Honorable Mention, twice** at the Girls Who Code HHS Hackathon 2026, for [Flag Call](https://devpost.com/software/flag-call) and [SourceDesk](https://devpost.com/software/sourcedesk)
 
 More hackathon projects are on [Devpost](https://devpost.com/draarivpatel-ui).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake.svg">
+  <img src="https://raw.githubusercontent.com/draarivpatel-ui/draarivpatel-ui/output/github-snake.svg" alt="A snake animation crossing my GitHub contribution graph">
+</picture>

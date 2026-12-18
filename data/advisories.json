@@ -6,5 +6,10 @@
   "https://github.com/pallets-eco/flask-security/security/advisories/GHSA-9cff-vx96-fwpv",
   "https://github.com/haraka/Haraka/security/advisories/GHSA-h88r-r3rg-mvvr",
   "https://github.com/nezhahq/nezha/security/advisories/GHSA-53gj-x4j5-53vc",
-  "https://github.com/dop251/goja/security/advisories/GHSA-99v7-w4pm-qq65"
+  "https://github.com/dop251/goja/security/advisories/GHSA-99v7-w4pm-qq65",
+  "https://github.com/polterguy/magic/security/advisories/GHSA-fv68-vc89-5228",
+  "https://github.com/huandu/go-sqlbuilder/security/advisories/GHSA-766g-v8hj-2jj5",
+  "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-2hj5-wq4x-72gm",
+  "https://github.com/intlify/vue-i18n/security/advisories/GHSA-8372-hg7c-8476",
+  "https://github.com/nilsteampassnet/TeamPass/security/advisories/GHSA-q8c5-7v66-2cwp"
 ]

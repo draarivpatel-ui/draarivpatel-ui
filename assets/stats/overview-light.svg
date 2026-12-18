@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="192" viewBox="0 0 820 192"
      role="img" aria-labelledby="title" aria-describedby="description">
   <title id="title">GitHub stats</title>
-  <desc id="description">5,047 contributions in the past year. 342 merged pull requests into 249 projects owned by others. 8 published security advisories. Current streak of 46 days. Busiest day with 846 contributions.</desc>
+  <desc id="description">5,047 contributions in the past year. 342 merged pull requests into 249 projects owned by others. 13 published security advisories. Current streak of 46 days. Busiest day with 846 contributions.</desc>
   <rect x=".5" y=".5" width="819" height="191" rx="12" fill="#ffffff" stroke="#d0d7de"/>
   <path d="M12 1H164V191H12A11 11 0 0 1 1 180V12A11 11 0 0 1 12 1Z" fill="#edf8f1"/>
   <path d="M164 24v144m164-144v144m164-144v144m164-144v144" stroke="#d0d7de"/>
@@ -12,7 +12,7 @@
     <text x="182" y="86" fill="#1f2328" font-size="48" font-weight="700">342</text>
     <text x="182" y="123" fill="#1f2328" font-size="19" font-weight="600">Merged PRs</text>
     <text x="182" y="147" fill="#4d5967" font-size="17">into 249 projects</text>
-    <text x="346" y="86" fill="#1f2328" font-size="48" font-weight="700">8</text>
+    <text x="346" y="86" fill="#1f2328" font-size="48" font-weight="700">13</text>
     <text x="346" y="123" fill="#1f2328" font-size="19" font-weight="600">Advisories</text>
     <text x="346" y="147" fill="#4d5967" font-size="17">published</text>
     <text x="510" y="86" fill="#1f2328" font-size="48" font-weight="700">46</text>
