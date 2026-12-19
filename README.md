@@ -1,6 +1,6 @@
 # Aariv Patel
 
-I'm a core maintainer of [Git Town](https://github.com/git-town/git-town). I also build Mac apps for developers who work with AI coding agents.
+I'm a contributor with write access to [Git Town](https://github.com/git-town/git-town). I also build Mac apps for developers who work with AI coding agents.
 
 ## Maintaining Git Town
 
