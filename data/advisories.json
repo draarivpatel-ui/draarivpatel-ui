@@ -11,5 +11,9 @@
   "https://github.com/huandu/go-sqlbuilder/security/advisories/GHSA-766g-v8hj-2jj5",
   "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-2hj5-wq4x-72gm",
   "https://github.com/intlify/vue-i18n/security/advisories/GHSA-8372-hg7c-8476",
-  "https://github.com/nilsteampassnet/TeamPass/security/advisories/GHSA-q8c5-7v66-2cwp"
+  "https://github.com/nilsteampassnet/TeamPass/security/advisories/GHSA-q8c5-7v66-2cwp",
+  "https://github.com/Kodiqa-Solutions/VaultS3/security/advisories/GHSA-wp9p-qv7c-7763",
+  "https://github.com/terralist/terralist/security/advisories/GHSA-fmj8-f636-jj5m",
+  "https://github.com/terralist/terralist/security/advisories/GHSA-rp9g-c6pp-m9m5",
+  "https://github.com/wizarrrr/wizarr/security/advisories/GHSA-p6gp-64h8-3gc7"
 ]
