@@ -95,6 +95,7 @@ International CodeTheCure Hackathon 2026 for <a href="https://devpost.com/softwa
 </tr>
 </table>
 
+- **Honorable Mention** at the CSC Winter Sparkathon 2026, for [VentiLab](https://devpost.com/software/ventilab)
 - **Honorable Mention, twice** at the Girls Who Code HHS Hackathon 2026, for [Flag Call](https://devpost.com/software/flag-call) and [SourceDesk](https://devpost.com/software/sourcedesk)
 
 More hackathon projects are on [Devpost](https://devpost.com/draarivpatel-ui).
