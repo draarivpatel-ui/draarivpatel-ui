@@ -76,7 +76,7 @@ Outside Git Town, I've had pull requests merged into projects including [sharkdp
 
 I report issues privately and link to advisories only after maintainers publish them. My public reporter credits include [Vue I18n](https://github.com/intlify/vue-i18n/security/advisories/GHSA-8372-hg7c-8476), [goja](https://github.com/dop251/goja/security/advisories/GHSA-99v7-w4pm-qq65), [tinyhttp](https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-2hj5-wq4x-72gm) and [TeamPass](https://github.com/nilsteampassnet/TeamPass/security/advisories/GHSA-q8c5-7v66-2cwp).
 
-[All published advisories](data/advisories.json) · [pyssrfcage](https://github.com/draarivpatel-ui/pyssrfcage) · [pysqlcage](https://github.com/draarivpatel-ui/pysqlcage)
+[All published advisories](data/advisories.json) · [pyssrfcage](https://github.com/draarivpatel-ui/pyssrfcage)
 
 ## Awards
 
