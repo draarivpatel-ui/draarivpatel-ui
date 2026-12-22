@@ -17,5 +17,7 @@
   "https://github.com/terralist/terralist/security/advisories/GHSA-rp9g-c6pp-m9m5",
   "https://github.com/wizarrrr/wizarr/security/advisories/GHSA-p6gp-64h8-3gc7",
   "https://github.com/h44z/wg-portal/security/advisories/GHSA-9cq9-v3vc-552f",
-  "https://github.com/bank-vaults/vault-secrets-webhook/security/advisories/GHSA-j86q-rx77-v3rh"
+  "https://github.com/bank-vaults/vault-secrets-webhook/security/advisories/GHSA-j86q-rx77-v3rh",
+  "https://github.com/hyperspike/valkey-operator/security/advisories/GHSA-538x-8chw-9jxq",
+  "https://github.com/hyperspike/valkey-operator/security/advisories/GHSA-7jrm-p9f3-8fc3"
 ]
