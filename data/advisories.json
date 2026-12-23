@@ -19,5 +19,9 @@
   "https://github.com/h44z/wg-portal/security/advisories/GHSA-9cq9-v3vc-552f",
   "https://github.com/bank-vaults/vault-secrets-webhook/security/advisories/GHSA-j86q-rx77-v3rh",
   "https://github.com/hyperspike/valkey-operator/security/advisories/GHSA-538x-8chw-9jxq",
-  "https://github.com/hyperspike/valkey-operator/security/advisories/GHSA-7jrm-p9f3-8fc3"
+  "https://github.com/hyperspike/valkey-operator/security/advisories/GHSA-7jrm-p9f3-8fc3",
+  "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-3x8m-57rg-pp62",
+  "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-gxvr-5hwx-7cq7",
+  "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-rmhf-8ggh-v33q",
+  "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-rp65-h5jc-j73h"
 ]
