@@ -23,5 +23,6 @@
   "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-3x8m-57rg-pp62",
   "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-gxvr-5hwx-7cq7",
   "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-rmhf-8ggh-v33q",
-  "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-rp65-h5jc-j73h"
+  "https://github.com/OpenFeign/querydsl/security/advisories/GHSA-rp65-h5jc-j73h",
+  "https://github.com/xyproto/algernon/security/advisories/GHSA-jx97-wh46-42qx"
 ]
