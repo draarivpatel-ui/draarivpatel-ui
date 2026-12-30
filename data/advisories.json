@@ -32,5 +32,6 @@
   "https://github.com/glauth/glauth/security/advisories/GHSA-c2gp-cp66-qxvr",
   "https://github.com/glauth/glauth/security/advisories/GHSA-f72g-m968-87pr",
   "https://github.com/dzikoysk/reposilite/security/advisories/GHSA-r5v4-vpm3-whfj",
-  "https://github.com/l3montree-dev/devguard/security/advisories/GHSA-v98m-mchw-82m4"
+  "https://github.com/l3montree-dev/devguard/security/advisories/GHSA-v98m-mchw-82m4",
+  "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-gm49-hfpg-94jq"
 ]
